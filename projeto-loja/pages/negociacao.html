@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de negociação | MARCA</title>
+  <meta name="description" content="Registro de negociação">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/vendedor.css">
+  <link rel="stylesheet" href="../css/cliente.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="painel" data-pagina="negociacao" data-menu="negociacoes" data-perfil="vendedor,administrador" data-titulo="Negociações">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="painel">
+    <aside id="sidebar"></aside>
+    <div class="painel-main">
+      <header id="topbar"></header>
+      <main id="conteudo" class="painel-conteudo">
+        <div class="neg-grade" id="form">
+          <form class="card" id="form-negociacao" novalidate aria-labelledby="ng-titulo">
+            <div class="card-topo"><h2 id="ng-titulo">Nova negociação</h2></div>
+            <fieldset><legend>Cliente e veículo</legend><div class="form-grade">
+              <div class="campo inteiro"><label for="ng-cliente">Cliente</label><select id="ng-cliente"></select></div>
+              <div class="campo "><label for="ng-busca-veiculo">Buscar no estoque</label><input id="ng-busca-veiculo" type="search" placeholder="Marca, modelo ou versão"></div>
+              <div class="campo "><label for="ng-veiculo">Veículo</label><select id="ng-veiculo"></select></div>
+              <div class="campo "><label for="ng-loja">Loja</label><select id="ng-loja"></select></div>
+              <div class="campo "><label for="ng-vendedor">Vendedor responsável</label><select id="ng-vendedor"></select></div>
+              <div class="campo "><label for="ng-data">Data</label><input id="ng-data" type="date"></div>
+              <div class="campo "><label for="ng-hora">Horário</label><input id="ng-hora" type="time"></div>
+            </div></fieldset>
+            <fieldset><legend>Valores</legend><div class="form-grade form-grade-3">
+              <div class="campo "><label for="ng-tabela">Valor de tabela</label><input id="ng-tabela" type="text" readonly></div>
+              <div class="campo "><label for="ng-desconto">Desconto (R$)</label><input id="ng-desconto" type="number" min="0" step="100" value="0"></div>
+              <div class="campo "><label for="ng-final">Valor final</label><input id="ng-final" type="text" readonly></div>
+            </div></fieldset>
+            <fieldset><legend>Forma de pagamento</legend>
+              <div class="pagamentos" role="radiogroup" aria-label="Forma de pagamento">
+                <label><input type="radio" name="pagamento" value="À vista"><span>À vista</span></label>
+                <label><input type="radio" name="pagamento" value="Financiamento" checked><span>Financiamento</span></label>
+                <label><input type="radio" name="pagamento" value="Consórcio"><span>Consórcio</span></label>
+              </div>
+              <div class="form-grade" id="bloco-financ">
+                <div class="campo "><label for="ng-entrada">Entrada (R$)</label><input id="ng-entrada" type="number" min="0" step="1000" value="0"></div>
+                <div class="campo "><label for="ng-parcelas">Número de parcelas</label><select id="ng-parcelas"></select></div>
+              </div>
+            </fieldset>
+            <fieldset><legend>Carro na troca</legend>
+              <label class="checkbox"><input type="checkbox" id="ng-troca"> Cliente tem carro na troca</label>
+              <div class="form-grade" id="bloco-troca" hidden>
+                <div class="campo "><label for="ng-troca-desc">Veículo</label><input id="ng-troca-desc" type="text" placeholder="Marca, modelo e ano"></div>
+                <div class="campo "><label for="ng-troca-valor">Valor de avaliação (R$)</label><input id="ng-troca-valor" type="number" min="0" step="500" value="0"></div>
+              </div>
+            </fieldset>
+            <fieldset><legend>Acessórios e serviços adicionais</legend><div class="acessorios" id="ng-acessorios"></div></fieldset>
+            <fieldset><legend>Status e observações</legend><div class="form-grade">
+              <div class="campo "><label for="ng-status">Status da negociação</label><select id="ng-status"></select></div>
+              <div class="campo inteiro"><label for="ng-obs">Observações</label><textarea id="ng-obs" placeholder="Ex.: cliente prefere retirada na Loja Centro"></textarea></div>
+            </div></fieldset>
+            <div class="neg-botoes">
+              <button class="btn btn-primario" type="submit"><i data-lucide="save" aria-hidden="true"></i> Salvar negociação</button>
+              <button class="btn btn-contorno" type="button" id="ng-rascunho"><i data-lucide="file-pen" aria-hidden="true"></i> Salvar como rascunho</button>
+              <button class="btn btn-escuro" type="button" id="ng-enviar"><i data-lucide="send" aria-hidden="true"></i> Enviar proposta ao cliente</button>
+              <button class="btn btn-perigo" type="button" id="ng-cancelar">Cancelar</button>
+            </div>
+          </form>
+          <aside class="card neg-resumo" aria-live="polite"><div class="card-topo"><h2>Resumo</h2></div><div id="ng-resumo"></div></aside>
+        </div>
+        <section class="secao-painel" id="kanban" aria-labelledby="t-kanban">
+          <div class="kanban-topo"><h2 id="t-kanban">Quadro de negociações</h2>
+            <div><label for="kanban-escopo" class="sr-only">Exibir</label><select id="kanban-escopo"><option value="minhas">Minhas negociações</option><option value="loja">Da minha loja</option><option value="todas">Todas</option></select></div></div>
+          <p class="ajuda">Arraste os cards entre as colunas ou use o seletor “Mover para” em cada card.</p>
+          <div class="kanban" id="kanban-quadro"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/negociacao.js"></script>
+</body>
+</html>

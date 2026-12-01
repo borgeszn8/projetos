@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda de test drives | MARCA</title>
+  <meta name="description" content="Agenda de test drives">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/vendedor.css">
+  <link rel="stylesheet" href="../css/cliente.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="painel" data-pagina="agenda" data-menu="agenda" data-perfil="vendedor,administrador" data-titulo="Agenda de test drives">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="painel">
+    <aside id="sidebar"></aside>
+    <div class="painel-main">
+      <header id="topbar"></header>
+      <main id="conteudo" class="painel-conteudo">
+        <div class="agenda-barra">
+          <div class="grupo"><button type="button" class="btn-icone" id="ag-ant" aria-label="Período anterior"><i data-lucide="chevron-left" aria-hidden="true"></i></button><button type="button" class="btn btn-contorno btn-sm" id="ag-hoje">Hoje</button><button type="button" class="btn-icone" id="ag-prox" aria-label="Próximo período"><i data-lucide="chevron-right" aria-hidden="true"></i></button><h2 id="agenda-periodo" aria-live="polite"></h2></div>
+          <div class="grupo"><div class="visao" role="group" aria-label="Visualização"><button type="button" class="btn btn-sm aba" data-modo="dia">Dia</button><button type="button" class="btn btn-sm aba" data-modo="semana">Semana</button></div><button type="button" class="btn btn-primario btn-sm" id="ag-novo"><i data-lucide="plus" aria-hidden="true"></i> Novo agendamento</button></div>
+        </div>
+        <div id="agenda"></div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/vendedor.js"></script>
+</body>
+</html>

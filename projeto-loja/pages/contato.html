@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | MARCA</title>
+  <meta name="description" content="Contato">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="../css/veiculo.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="publico" data-pagina="contato" data-menu="contato">
+  <header id="cabecalho"></header>
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="container">
+        <ol class="trilha"><li><a href="../index.html">Início</a></li><li aria-current="page">Contato</li></ol>
+        <h1>Fale com a gente</h1>
+        <p>Tire dúvidas, peça uma proposta ou fale com o pós-venda. Respondemos em até 1 dia útil.</p>
+      </div>
+    </section>
+    <div class="container form-pagina">
+      <form class="form-card" id="form-contato" novalidate aria-labelledby="t-ct">
+        <h2 id="t-ct">Envie uma mensagem</h2>
+        <div class="form-grade">
+          <div class="campo "><label for="ct-nome">Nome</label><input id="ct-nome" type="text" autocomplete="name"></div>
+          <div class="campo "><label for="ct-email">E-mail</label><input id="ct-email" type="email" autocomplete="email"></div>
+          <div class="campo "><label for="ct-tel">Telefone (opcional)</label><input id="ct-tel" type="tel" autocomplete="tel"></div>
+          <div class="campo "><label for="ct-assunto">Assunto</label><select id="ct-assunto"><option>Dúvida sobre veículo</option><option>Proposta / negociação</option><option>Financiamento</option><option>Pós-venda</option><option>Privacidade e dados (LGPD)</option><option>Outro</option></select></div>
+          <div class="campo inteiro"><label for="ct-loja">Loja</label><select id="ct-loja"></select></div>
+          <div class="campo inteiro"><label for="ct-msg">Mensagem</label><textarea id="ct-msg"></textarea></div>
+        </div>
+        <label class="checkbox"><input type="checkbox" id="ct-lgpd"> Autorizo o uso dos meus dados para responder a esta mensagem (LGPD).</label>
+        <button class="btn btn-primario" type="submit"><i data-lucide="send" aria-hidden="true"></i> Enviar mensagem</button>
+      </form>
+      <aside class="contato-info">
+        <a id="ct-whats" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle" aria-hidden="true"></i><span><strong>WhatsApp</strong><br>Número AINDA EM DEFINIÇÃO</span></a>
+        <div><i data-lucide="phone" aria-hidden="true"></i><span><strong>Telefone</strong><br>(00) 0000-0000 — AINDA EM DEFINIÇÃO</span></div>
+        <div><i data-lucide="mail" aria-hidden="true"></i><span><strong>E-mail</strong><br>contato@marca-em-definicao.com.br</span></div>
+        <div><i data-lucide="clock" aria-hidden="true"></i><span><strong>Atendimento</strong><br>Seg a Sex 9h–19h · Sáb 9h–14h</span></div>
+        <a href="lojas.html"><i data-lucide="map-pin" aria-hidden="true"></i><span><strong>Lojas</strong><br>Ver endereços e como chegar</span></a>
+      </aside>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/paginas.js"></script>
+</body>
+</html>

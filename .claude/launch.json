@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "projeto-loja",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/LORENZ~1/AppData/Local/Temp/claude/7cd3d59d317d3b6f/ee89d9c2-322c-421e-b396-b102023c9c39/scratchpad/servidor.js", "projeto-loja", "5500"],
+      "port": 5500
+    }
+  ]
+}

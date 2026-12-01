@@ -1,0 +1,48 @@
+/* =========================================================================
+   administrador.css — Área administrativa (estoque, relatórios, jornada, segurança)
+   ========================================================================= */
+.kpis-8 { grid-template-columns: repeat(4, 1fr); }
+.acoes-tabela .btn-icone.on { background: var(--vermelho); color: #fff; border-color: var(--vermelho); }
+.est-resumo { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.graficos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.graficos .card { min-width: 0; }
+.graficos .largo { grid-column: 1 / -1; }
+
+/* Jornada de compra — diagrama */
+.jornada-grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: start; }
+.jornada-diagrama { position: relative; height: 480px; background: radial-gradient(ellipse at center, #1c1c1e, #0b0b0b 70%); border-radius: var(--raio-lg); overflow: hidden; color: #fff; }
+.jd-linhas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jd-linhas line { stroke: #3a3a3e; stroke-width: 2; stroke-dasharray: 6 8; animation: fluxo 1.6s linear infinite; transition: stroke .3s; }
+.jd-linhas line.ativa { stroke: var(--vermelho); stroke-width: 4; stroke-dasharray: 10 6; animation-duration: .6s; filter: drop-shadow(0 0 6px rgba(217, 4, 41, .8)); }
+@keyframes fluxo { to { stroke-dashoffset: -28; } }
+.jd-centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; background: var(--grafite); border: 1px solid var(--grafite-3); border-radius: var(--raio); padding: 16px 20px; }
+.jd-centro .logo { color: #fff; font-size: 1.1rem; }
+.jd-centro small { display: block; color: #a9a9af; font-size: .74rem; margin-top: 6px; }
+.jd-no { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: 130px; text-align: center; transition: transform .35s; }
+.jd-no strong { font-size: .8rem; font-weight: 600; color: #d6d6da; }
+.jd-ic { width: 60px; height: 60px; border-radius: 50%; background: var(--grafite); border: 2px solid var(--grafite-3); display: grid; place-items: center; transition: all .35s; }
+.jd-ic svg { width: 26px; height: 26px; }
+.jd-no.ativo { transform: translate(-50%, -50%) scale(1.12); }
+.jd-no.ativo .jd-ic { background: var(--vermelho); border-color: #fff; box-shadow: 0 0 0 8px rgba(217, 4, 41, .25); }
+.jd-no.ativo strong { color: #fff; }
+.jd-explica { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio-lg); padding: 22px; margin-top: 16px; }
+.jd-explica small { color: var(--vermelho-escuro); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .74rem; }
+.jd-explica h2 { font-size: 1.25rem; margin: 6px 0; }
+.jd-controles { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.jornada-passos { counter-reset: p; display: flex; flex-direction: column; gap: 4px; }
+.jornada-passos button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: var(--raio-sm); font-size: .88rem; min-height: 48px; transition: background var(--transicao); }
+.jornada-passos button span { width: 30px; height: 30px; border-radius: 50%; background: var(--cinza-claro); display: grid; place-items: center; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+.jornada-passos button:hover { background: var(--cinza-claro); }
+.jornada-passos button.feito span { background: var(--preto); color: #fff; }
+.jornada-passos button.ativo { background: #fff0f2; font-weight: 700; }
+.jornada-passos button.ativo span { background: var(--vermelho); color: #fff; }
+.canais-lista li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--borda); font-size: .9rem; }
+.aviso-integracao { margin-top: 16px; }
+
+/* Segurança */
+.seg-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+.seg-grade .switch { justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+.seg-grade .switch small { display: block; color: var(--cinza-texto); font-weight: 400; font-size: .8rem; }
+.seg-grade .switch > span:last-child { flex: 1; }
+.seg-grade .switch > span:first-of-type { order: 2; }
+.seg-grade .badge svg { width: 12px; height: 12px; display: inline; vertical-align: -1px; }

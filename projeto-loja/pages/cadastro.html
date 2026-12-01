@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta | MARCA</title>
+  <meta name="description" content="Criar conta">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="auth" data-pagina="cadastro">
+  <main class="auth" id="conteudo">
+    <section class="auth-lado" aria-label="Apresentação da marca">
+      <div>
+        <a href="../index.html" data-logo="claro" aria-label="Voltar ao site"></a>
+        <h1 data-slogan>Seu próximo carro começa aqui.</h1>
+        <p>Crie sua conta gratuita para salvar favoritos, simular, agendar test drives e negociar online.</p>
+      </div>
+      <img class="auth-carro" id="auth-carro" alt="Carro esportivo vermelho">
+      <small>Logo, nome e slogan AINDA EM DEFINIÇÃO.</small>
+    </section>
+    <section class="auth-form">
+      <div class="auth-card">
+        <a class="auth-voltar" href="login.html"><i data-lucide="arrow-left" aria-hidden="true"></i> Já tenho conta</a>
+        <h2>Criar conta</h2>
+        <p>Cadastro exclusivo para clientes. Use dados fictícios neste protótipo.</p>
+        <form id="form-cadastro" novalidate>
+          <div class="form-grade">
+            <div class="campo inteiro"><label for="cad-nome">Nome completo</label><input id="cad-nome" type="text" autocomplete="name"></div>
+            <div class="campo "><label for="cad-cpf">CPF</label><input id="cad-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00"></div>
+            <div class="campo "><label for="cad-tel">Celular</label><input id="cad-tel" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+            <div class="campo inteiro"><label for="cad-email">E-mail</label><input id="cad-email" type="email" autocomplete="email"></div>
+            <div class="campo "><label for="cad-senha">Senha</label><input id="cad-senha" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></div>
+            <div class="campo "><label for="cad-senha2">Confirmar senha</label><input id="cad-senha2" type="password" autocomplete="new-password"></div>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="cad-ofertas"> Quero receber ofertas por e-mail e WhatsApp (opcional)</label>
+          <div class="campo"><label class="checkbox"><input type="checkbox" id="cad-termos"> Li e aceito os <a class="link" href="#" data-doc="termos">Termos de uso</a> e a <a class="link" href="#" data-doc="privacidade">Política de privacidade</a></label></div>
+          <button class="btn btn-primario btn-bloco" type="submit">Criar conta</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

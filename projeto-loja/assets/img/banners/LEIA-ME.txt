@@ -1,0 +1,3 @@
+Banners oficiais (fotos ambientadas) - AINDA EM DEFINICAO.
+Enquanto nao chegam, o carrossel usa silhuetas geradas por JavaScript (js/main.js -> carroSVG).
+Formato sugerido: 1920x1080 JPG/WebP, carro a direita, area livre a esquerda para o titulo.

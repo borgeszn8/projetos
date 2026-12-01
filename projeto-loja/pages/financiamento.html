@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de financiamento | MARCA</title>
+  <meta name="description" content="Simulador de financiamento">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="../css/veiculo.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="publico" data-pagina="financiamento" data-menu="financiamento">
+  <header id="cabecalho"></header>
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="container">
+        <ol class="trilha"><li><a href="../index.html">Início</a></li><li aria-current="page">Financiamento</li></ol>
+        <h1>Simule seu financiamento</h1>
+        <p>Descubra a parcela ideal em segundos e envie a simulação para um vendedor continuar o atendimento.</p>
+      </div>
+    </section>
+    <div class="container form-pagina">
+      <form class="form-card" id="form-financ" novalidate aria-labelledby="t-fi">
+        <h2 id="t-fi">Dados da simulação</h2>
+        <div class="campo "><label for="fi-veiculo">Veículo</label><select id="fi-veiculo"></select></div>
+        <div class="form-grade">
+          <div class="campo "><label for="fi-valor">Valor do veículo (R$)</label><input id="fi-valor" type="number" min="10000" step="500" inputmode="numeric"></div>
+          <div class="campo "><label for="fi-entrada">Entrada (R$)</label><input id="fi-entrada" type="number" min="0" step="500" inputmode="numeric"></div>
+          <div class="campo "><label for="fi-prazo">Prazo</label><select id="fi-prazo"></select></div>
+        </div>
+        <label class="checkbox"><input type="checkbox" id="fi-troca"> Possuo carro na troca</label>
+        <div class="campo" id="campo-troca" hidden><label for="fi-valor-troca">Valor estimado do meu carro (R$)</label><input id="fi-valor-troca" type="number" min="0" step="500" value="50000"><p class="ajuda">Não sabe? <a class="link" href="vender-meu-carro.html">Avalie seu carro</a>.</p></div>
+        <p class="aviso"><i data-lucide="alert-triangle" aria-hidden="true"></i> Simulação ilustrativa com taxa fictícia. Não é proposta de crédito e não há consulta a bancos ou financeiras.</p>
+      </form>
+      <aside class="resultado-card" aria-live="polite" aria-labelledby="t-res">
+        <h2 id="t-res">Parcela estimada</h2>
+        <p class="grande"><span id="r-parcela">—</span> <small id="r-prazo"></small></p>
+        <dl>
+          <div><dt>Valor financiado</dt><dd id="r-financiado">—</dd></div>
+          <div><dt>Entrada</dt><dd id="r-entrada">—</dd></div>
+          <div><dt>Total pago</dt><dd id="r-total">—</dd></div>
+          <div><dt>Juros totais</dt><dd id="r-juros">—</dd></div>
+          <div><dt>Taxa ilustrativa</dt><dd id="r-taxa">—</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primario btn-bloco" id="fi-enviar"><i data-lucide="send" aria-hidden="true"></i> Enviar para um vendedor</button>
+        <button type="button" class="btn btn-contorno-claro btn-bloco" id="fi-salvar"><i data-lucide="bookmark" aria-hidden="true"></i> Salvar simulação</button>
+      </aside>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/financiamento.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios | MARCA</title>
+  <meta name="description" content="Relatórios">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/vendedor.css">
+  <link rel="stylesheet" href="../css/administrador.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="painel" data-pagina="relatorios" data-menu="relatorios" data-perfil="administrador" data-titulo="Relatórios">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="painel">
+    <aside id="sidebar"></aside>
+    <div class="painel-main">
+      <header id="topbar"></header>
+      <main id="conteudo" class="painel-conteudo">
+        <div id="relatorios">
+          <div class="barra-busca"><label for="rel-periodo" class="sr-only">Período</label><select id="rel-periodo"><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="180">Últimos 6 meses</option></select><button type="button" class="btn btn-contorno" id="rel-exportar"><i data-lucide="download" aria-hidden="true"></i> Exportar</button><span class="badge badge-neutro">Indicadores fictícios</span></div>
+          <div class="kpis" id="rel-kpis"></div>
+          <div class="graficos">
+            <section class="card"><h2>Vendas por loja</h2><div class="grafico-box"><canvas id="r-loja" role="img" aria-label="Vendas por loja"></canvas></div></section>
+            <section class="card"><h2>Vendas por vendedor</h2><div class="grafico-box"><canvas id="r-vendedor" role="img" aria-label="Vendas por vendedor"></canvas></div></section>
+            <section class="card"><h2>Vendas por classe de veículo</h2><div class="grafico-box"><canvas id="r-classe" role="img" aria-label="Vendas por classe"></canvas></div></section>
+            <section class="card"><h2>Mais vistos e mais favoritados</h2><div class="grafico-box"><canvas id="r-vistos" role="img" aria-label="Veículos mais vistos e favoritados"></canvas></div></section>
+            <section class="card"><h2>Volume de vendas por período</h2><div class="grafico-box"><canvas id="r-periodo" role="img" aria-label="Volume de vendas por mês"></canvas></div></section>
+            <section class="card"><h2>Funil de vendas</h2><div class="grafico-box"><canvas id="r-funil" role="img" aria-label="Funil: leads, test drive, proposta, venda"></canvas></div></section>
+            <section class="card largo"><h2>Tempo médio de veículo em estoque (dias)</h2><div class="grafico-box"><canvas id="r-tempo" role="img" aria-label="Tempo médio em estoque por classe"></canvas></div></section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/administrador.js"></script>
+</body>
+</html>

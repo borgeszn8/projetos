@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de veículos | MARCA</title>
+  <meta name="description" content="Catálogo de veículos">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="../css/veiculo.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="publico" data-pagina="catalogo" data-menu="veiculos">
+  <header id="cabecalho"></header>
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="container">
+        <ol class="trilha"><li><a href="../index.html">Início</a></li><li aria-current="page">Veículos</li></ol>
+        <h1>Todos os veículos</h1>
+        <p>Novos e seminovos revisados, com procedência e as melhores condições. Filtre, compare e simule.</p>
+      </div>
+    </section>
+    <div class="container" id="catalogo">
+      <div class="catalogo-layout">
+        <aside class="filtros" id="filtros" aria-label="Filtros de busca">
+          <div class="filtros-topo"><h2>Filtros <span id="qtd-filtros"></span></h2><button type="button" class="btn-icone" id="fechar-filtros" aria-label="Fechar filtros"><i data-lucide="x" aria-hidden="true"></i></button></div>
+          <form id="filtros-form" aria-label="Filtrar veículos"></form>
+          <button type="button" class="btn btn-primario" id="aplicar-filtros">Ver resultados</button>
+        </aside>
+        <div class="filtros-fundo" id="filtros-fundo"></div>
+        <section aria-labelledby="resultado-qtd">
+          <div class="barra-resultados">
+            <h2 id="resultado-qtd" aria-live="polite">Carregando…</h2>
+            <div class="barra-ferramentas">
+              <button type="button" class="btn btn-contorno btn-sm" id="abrir-filtros" aria-expanded="false" aria-controls="filtros"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Filtros</button>
+              <label for="ordem" class="sr-only">Ordenar por</label><select id="ordem"></select>
+              <div class="visao" role="group" aria-label="Modo de visualização">
+                <button type="button" class="btn-icone" data-visao="grade" aria-label="Ver em grade"><i data-lucide="layout-grid" aria-hidden="true"></i></button>
+                <button type="button" class="btn-icone" data-visao="lista" aria-label="Ver em lista"><i data-lucide="list" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="chips-ativos" id="chips-ativos"></div>
+          <div class="grade-catalogo" id="grade-catalogo"></div>
+          <div class="carregar-mais-wrap"><button type="button" class="btn btn-escuro" id="carregar-mais" hidden>Carregar mais</button></div>
+          <p class="aviso-demo">*Parcelas estimadas com 40% de entrada e taxa ilustrativa. Imagens meramente ilustrativas (fotos oficiais AINDA EM DEFINIÇÃO).</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/catalogo.js"></script>
+</body>
+</html>

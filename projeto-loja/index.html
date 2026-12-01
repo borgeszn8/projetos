@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concessionária premium — novos, seminovos e lançamentos | MARCA</title>
+  <meta name="description" content="Encontre, compare e negocie seu próximo carro: novos, seminovos e lançamentos.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsividade.css">
+</head>
+<body data-layout="publico" data-pagina="home" data-menu="inicio">
+  <header id="cabecalho"></header>
+  <main id="conteudo">
+
+    <!-- 5.2 Carrossel principal -->
+    <section class="hero" id="hero" aria-roledescription="carrossel" aria-label="Veículos em destaque">
+      <div class="hero-slides"></div>
+      <div class="hero-controles">
+        <div class="container">
+          <button type="button" class="hero-btn" data-car-ant aria-label="Slide anterior"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+          <button type="button" class="hero-btn" data-car-prox aria-label="Próximo slide"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+          <button type="button" class="hero-btn" data-car-pausa aria-pressed="false" aria-label="Pausar troca automática"><i data-lucide="pause" aria-hidden="true"></i></button>
+          <div class="hero-indicadores" aria-label="Escolher slide"></div>
+          <span class="hero-contador" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.3 Barra de pesquisa -->
+    <div class="busca-hero-wrap">
+      <div class="container busca-hero">
+        <div class="abas" role="tablist" id="busca-abas" aria-label="Condição do veículo">
+          <button type="button" role="tab" class="aba" aria-selected="false" tabindex="-1" data-valor="novo">Novos</button>
+          <button type="button" role="tab" class="aba" aria-selected="false" tabindex="-1" data-valor="seminovo">Seminovos</button>
+          <button type="button" role="tab" class="aba ativo" aria-selected="true" data-valor="">Todos</button>
+        </div>
+        <form class="busca-form" id="busca-form" role="search" aria-label="Buscar veículos">
+          <div class="campo "><label for="bh-marca">Marca</label><select id="bh-marca"></select></div>
+          <div class="campo "><label for="bh-modelo">Modelo</label><select id="bh-modelo"></select></div>
+          <div class="campo "><label for="bh-classe">Classe/carroceria</label><select id="bh-classe"></select></div>
+          <div class="campo "><label for="bh-preco">Faixa de preço</label><select id="bh-preco"></select></div>
+          <div class="campo "><label for="bh-ano">Ano</label><select id="bh-ano"></select></div>
+          <button class="btn btn-primario" type="submit"><i data-lucide="search" aria-hidden="true"></i> Buscar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 5.4 Categorias -->
+    <section class="secao" aria-labelledby="t-categorias">
+      <div class="container">
+        <div class="secao-topo"><div><span class="eyebrow">Classes de veículos</span><h2 class="titulo-secao" id="t-categorias">Encontre por categoria</h2></div><a class="btn btn-primario btn-sm" href="pages/catalogo.html">Ver todos os veículos</a></div>
+        <nav class="chips-classes" id="chips-classes" aria-label="Atalhos de categoria"></nav>
+        <div class="grade-categorias" id="grade-categorias"></div>
+        <div class="marcas" id="marcas" aria-label="Filtrar por marca"></div>
+      </div>
+    </section>
+
+    <!-- 5.5 Lançamentos -->
+    <section class="secao secao-clara" aria-labelledby="t-lanc">
+      <div class="container">
+        <div class="secao-topo"><div><span class="eyebrow">Acabaram de chegar</span><h2 class="titulo-secao" id="t-lanc">Lançamentos</h2></div>
+          <div class="trilho-setas"><button type="button" class="btn-icone" id="lanc-ant" aria-label="Lançamento anterior"><i data-lucide="arrow-left" aria-hidden="true"></i></button><button type="button" class="btn-icone" id="lanc-prox" aria-label="Próximo lançamento"><i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+          <a class="btn btn-primario btn-sm" href="pages/lancamentos.html">Ver todos</a></div>
+        <div class="trilho-wrap"><div class="trilho" id="trilho-lanc"></div></div>
+      </div>
+    </section>
+
+    <!-- 5.6 Destaques / estoque por classe -->
+    <section class="secao" aria-labelledby="t-dest">
+      <div class="container">
+        <div class="secao-topo"><div><span class="eyebrow">Estoque</span><h2 class="titulo-secao" id="t-dest">Carros em destaque</h2></div><a class="btn btn-escuro btn-sm" id="link-classe" href="pages/catalogo.html">Ver estoque completo</a></div>
+        <div class="abas abas-classe" role="tablist" aria-label="Filtrar destaques por classe" id="abas-destaque"></div>
+        <div class="grade-cards" id="grade-destaques" aria-live="polite"></div>
+        <p class="aviso-demo">*Parcela estimada em 48x com 40% de entrada e taxa ilustrativa. Imagens ilustrativas.</p>
+      </div>
+    </section>
+
+    <!-- 5.7 Faixa de benefícios — textos AINDA EM DEFINIÇÃO -->
+    <section class="secao-escura" aria-label="Benefícios">
+      <div class="container beneficios">
+        <div class="beneficio reveal"><span class="ic"><i data-lucide="monitor-smartphone" aria-hidden="true"></i></span><div><h3>Compra 100% online ou na loja</h3><p>Comece no site e termine onde preferir.</p></div></div>
+        <div class="beneficio reveal"><span class="ic"><i data-lucide="repeat" aria-hidden="true"></i></span><div><h3>Aceitamos seu usado na troca</h3><p>Avaliação rápida e transparente.</p></div></div>
+        <div class="beneficio reveal"><span class="ic"><i data-lucide="landmark" aria-hidden="true"></i></span><div><h3>Financiamento facilitado</h3><p>Simule e envie para um vendedor.</p></div></div>
+        <div class="beneficio reveal"><span class="ic"><i data-lucide="shield-check" aria-hidden="true"></i></span><div><h3>Garantia e revisão inclusas</h3><p>Textos definitivos em definição.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 5.8 Banner promocional — oferta fictícia -->
+    <section class="secao" aria-labelledby="t-promo">
+      <div class="container">
+        <div class="promo reveal">
+          <div class="promo-selo" aria-label="Oferta: taxa zero"><b>0%</b><span>Taxa*</span></div>
+          <div>
+            <span class="eyebrow">Ofertas do mês</span>
+            <h2 id="t-promo">Condições especiais neste mês</h2>
+            <p>SUVs e elétricos selecionados com taxa zero em até 24x e primeira revisão grátis.</p>
+            <a class="btn btn-primario" href="pages/ofertas.html">Aproveitar <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <p class="promo-legal">*Oferta fictícia para demonstração do protótipo. Condições comerciais reais AINDA EM DEFINIÇÃO.</p>
+          </div>
+          <img id="promo-img" alt="SUV vermelho em destaque na oferta do mês">
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.9 Simulador rápido -->
+    <section class="secao secao-clara" aria-labelledby="t-sim">
+      <div class="container">
+        <div class="secao-topo"><div><span class="eyebrow">Financiamento</span><h2 class="titulo-secao" id="t-sim">Simule em segundos</h2></div></div>
+        <div class="sim-rapido reveal">
+          <form id="sim-rapido-form" aria-label="Simulador rápido de financiamento">
+            <div class="campo"><div class="faixa-valor"><label for="sr-valor">Valor do carro</label><output id="sr-valor-out" for="sr-valor"></output></div><input type="range" id="sr-valor" min="50000" max="600000" step="5000" value="180000"></div>
+            <div class="campo"><div class="faixa-valor"><label for="sr-entrada">Entrada</label><output id="sr-entrada-out" for="sr-entrada"></output></div><input type="range" id="sr-entrada" min="0" max="600000" step="5000" value="60000"></div>
+            <div class="campo"><label for="sr-prazo">Prazo</label><select id="sr-prazo"><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48" selected>48 meses</option><option value="60">60 meses</option></select></div>
+            <button class="btn btn-escuro" type="submit">Simulação completa <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          </form>
+          <div class="sim-resultado" aria-live="polite">
+            <small>Parcela estimada</small>
+            <span class="valor" id="sr-parcela">—</span>
+            <small id="sr-detalhe"></small>
+            <small>Simulação ilustrativa — não é proposta de crédito.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos (fictícios) -->
+    <section class="secao" aria-labelledby="t-dep">
+      <div class="container">
+        <div class="secao-topo"><div><span class="eyebrow">Quem já comprou</span><h2 class="titulo-secao" id="t-dep">O que dizem nossos clientes</h2></div></div>
+        <div class="grade grade-3" id="depoimentos"></div>
+      </div>
+    </section>
+
+    <!-- Lojas -->
+    <section class="secao secao-clara" aria-labelledby="t-lojas">
+      <div class="container">
+        <div class="secao-topo"><div><span class="eyebrow">Atendimento presencial</span><h2 class="titulo-secao" id="t-lojas">Nossas lojas</h2></div><a class="btn btn-contorno btn-sm" href="pages/lojas.html">Ver todas</a></div>
+        <div class="grade grade-3" id="lojas-home"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="secao" aria-labelledby="t-news">
+      <div class="container newsletter">
+        <div><span class="eyebrow">Newsletter</span><h2 id="t-news">Seja o primeiro a saber dos lançamentos</h2><p class="subtitulo">Ofertas, novidades e convites para eventos exclusivos. Sem spam.</p></div>
+        <form data-newsletter novalidate aria-label="Assinar newsletter"><div class="campo-inline"><label for="news-home" class="sr-only">Seu e-mail</label><input id="news-home" type="email" placeholder="Seu melhor e-mail" required><button class="btn btn-primario" type="submit">Quero receber</button></div></form>
+      </div>
+    </section>
+  </main>
+  <footer id="rodape"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/carrossel.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

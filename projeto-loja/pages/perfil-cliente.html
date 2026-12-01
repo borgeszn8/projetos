@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu perfil | MARCA</title>
+  <meta name="description" content="Meu perfil">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/cliente.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="painel" data-pagina="perfil" data-menu="perfil" data-perfil="cliente" data-titulo="Meu perfil">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="painel">
+    <aside id="sidebar"></aside>
+    <div class="painel-main">
+      <header id="topbar"></header>
+      <main id="conteudo" class="painel-conteudo">
+        <div class="perfil-grade">
+          <form class="card" id="form-perfil" novalidate>
+            <fieldset><legend>Dados pessoais</legend><div class="form-grade">
+              <div class="campo inteiro"><label for="pf-nome">Nome completo</label><input id="pf-nome" type="text" autocomplete="name"></div>
+              <div class="campo "><label for="pf-cpf">CPF</label><input id="pf-cpf" type="text" readonly aria-describedby="pf-cpf-ajuda"><p class="ajuda" id="pf-cpf-ajuda">Exibido mascarado por segurança. Não pode ser alterado.</p></div>
+              <div class="campo "><label for="pf-nasc">Data de nascimento</label><input id="pf-nasc" type="date"></div>
+            </div></fieldset>
+            <fieldset><legend>Contato</legend><div class="form-grade">
+              <div class="campo "><label for="pf-tel">Telefone</label><input id="pf-tel" type="tel" autocomplete="tel"></div>
+              <div class="campo "><label for="pf-email">E-mail</label><input id="pf-email" type="email" autocomplete="email"></div>
+              <div class="campo inteiro"><label for="pf-end">Endereço</label><input id="pf-end" type="text" autocomplete="street-address"></div>
+            </div></fieldset>
+            <fieldset><legend>Preferências de contato</legend>
+              <label class="checkbox"><input type="checkbox" id="pf-whats"> WhatsApp</label>
+              <label class="checkbox"><input type="checkbox" id="pf-pemail"> E-mail</label>
+              <label class="checkbox"><input type="checkbox" id="pf-ptel"> Telefone</label>
+            </fieldset>
+            <fieldset><legend>Consentimentos de comunicação (LGPD)</legend>
+              <label class="switch"><input type="checkbox" id="pf-ofertas"><span></span> Receber ofertas e lançamentos</label>
+              <label class="switch"><input type="checkbox" id="pf-pesq"><span></span> Participar de pesquisas de satisfação</label>
+              <label class="switch"><input type="checkbox" id="pf-comp"><span></span> Compartilhar dados com financeiras parceiras (simulado)</label>
+            </fieldset>
+            <button class="btn btn-primario" type="submit"><i data-lucide="save" aria-hidden="true"></i> Salvar alterações</button>
+          </form>
+          <aside class="card lgpd-card">
+            <h2><i data-lucide="shield-check" aria-hidden="true"></i> Privacidade e seus dados</h2>
+            <p>Você pode consultar, corrigir ou pedir a exclusão dos seus dados a qualquer momento, conforme a LGPD.</p>
+            <button type="button" class="btn btn-contorno" id="baixar-dados"><i data-lucide="download" aria-hidden="true"></i> Ver meus dados</button>
+            <button type="button" class="btn btn-perigo" id="excluir-dados"><i data-lucide="user-x" aria-hidden="true"></i> Solicitar exclusão de dados</button>
+            <p class="aviso-demo">Este protótipo não coleta dados reais nem dados de pagamento.</p>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cliente.js"></script>
+</body>
+</html>

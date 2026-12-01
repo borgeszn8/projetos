@@ -1,0 +1,71 @@
+/* =========================================================================
+   catalogo.css — Catálogo, categoria, lançamentos, ofertas e comparador
+   ========================================================================= */
+.catalogo-layout { display: grid; grid-template-columns: 290px 1fr; gap: 36px; align-items: start; padding: 40px 0 90px; }
+.filtros { position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio-lg); padding: 8px 20px 20px; scrollbar-width: thin; }
+.filtros-topo { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.filtros-topo h2 { font-size: 1.05rem; margin: 0; }
+#fechar-filtros, #aplicar-filtros, .filtros-fundo { display: none; }
+.filtro-grupo { border-bottom: 1px solid var(--borda); }
+.filtro-grupo summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-weight: 700; font-size: .92rem; cursor: pointer; list-style: none; }
+.filtro-grupo summary::-webkit-details-marker { display: none; }
+.filtro-grupo summary svg { width: 18px; height: 18px; transition: transform var(--transicao); }
+.filtro-grupo[open] summary svg { transform: rotate(180deg); }
+.fg-corpo { padding-bottom: 16px; }
+.fg-corpo .checkbox { min-height: 38px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--cinza-claro); border-radius: var(--pilula); padding: 4px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; }
+.seg span { display: grid; place-items: center; min-height: 40px; border-radius: var(--pilula); font-size: .85rem; font-weight: 600; cursor: pointer; transition: all var(--transicao); }
+.seg input:checked + span { background: var(--preto); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid var(--vermelho); }
+.faixa { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 4px 8px; margin-bottom: 8px; font-size: .85rem; }
+.faixa output { grid-column: 2; font-weight: 700; font-size: .85rem; }
+.cores-filtro { display: flex; flex-wrap: wrap; gap: 8px; }
+.cor-op { position: relative; cursor: pointer; }
+.cor-op input { position: absolute; opacity: 0; }
+.cor-bola { display: block; width: 36px; height: 36px; border-radius: 50%; background: var(--cor, #ccc); border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--borda); transition: box-shadow var(--transicao); }
+.cor-op input:checked + .cor-bola { box-shadow: 0 0 0 3px var(--vermelho); }
+.cor-op input:focus-visible + .cor-bola { outline: 3px solid var(--preto); outline-offset: 3px; }
+
+.barra-resultados { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.barra-resultados h2 { font-size: 1.1rem; margin: 0; font-family: var(--fonte-texto); }
+.barra-ferramentas { display: flex; align-items: center; gap: 8px; }
+.barra-ferramentas select { min-height: 44px; width: auto; border-radius: var(--pilula); padding: 0 36px 0 16px; }
+.visao { display: flex; background: var(--cinza-claro); border-radius: var(--pilula); padding: 3px; }
+.visao .btn-icone { width: 40px; height: 40px; }
+.visao .btn-icone.ativo { background: #fff; box-shadow: var(--sombra-sm); }
+#abrir-filtros { display: none; }
+.chips-ativos { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; min-height: 8px; }
+.grade-catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.grade-catalogo.modo-lista { grid-template-columns: 1fr; }
+.card-lista { flex-direction: row; }
+.card-lista .cv-midia { width: 38%; aspect-ratio: auto; min-height: 220px; flex-shrink: 0; }
+.card-lista .cv-acoes { grid-template-columns: auto auto; justify-content: start; }
+.carregar-mais-wrap { text-align: center; margin-top: 36px; }
+
+/* Banner de categoria */
+.cat-topo { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 20px; }
+.cat-topo img { width: 100%; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .6)); }
+.cat-outras { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.cat-outras .chip { background: transparent; color: #fff; border-color: var(--grafite-3); }
+.cat-outras .chip:hover { border-color: #fff; }
+
+/* Comparador */
+.comparador { overflow-x: auto; border-radius: var(--raio-lg); border: 1px solid var(--borda); background: #fff; }
+.tabela-comparar { min-width: 720px; table-layout: fixed; }
+.tabela-comparar th, .tabela-comparar td { padding: 14px 18px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: top; font-size: .92rem; }
+.tabela-comparar thead th { vertical-align: bottom; background: #fff; }
+.tabela-comparar tbody th { width: 200px; color: var(--cinza-texto); font-weight: 600; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; background: #fafafa; }
+.tabela-comparar tbody tr:hover td { background: #fcfcfc; }
+.cmp-cab { display: flex; flex-direction: column; gap: 8px; position: relative; }
+.cmp-cab img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: var(--cinza-claro); border-radius: var(--raio); }
+.cmp-cab h3 { font-size: 1rem; margin: 0; }
+.cmp-cab .btn-icone { position: absolute; top: 6px; right: 6px; background: #fff; box-shadow: var(--sombra-sm); }
+.melhor { background: #fff0f2 !important; font-weight: 700; position: relative; }
+.melhor::after { content: 'Melhor'; display: inline-block; margin-left: 8px; font-size: .66rem; text-transform: uppercase; background: var(--vermelho); color: #fff; padding: 2px 6px; border-radius: 4px; vertical-align: middle; }
+.cmp-vaga { height: 100%; min-height: 200px; border: 2px dashed var(--borda); border-radius: var(--raio); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; color: var(--cinza-texto); }
+.cmp-vaga select { max-width: 100%; }
+.lista-itens { font-size: .82rem; color: var(--grafite); }
+.lista-itens li { padding: 2px 0; }
+.lista-itens li::before { content: '✓ '; color: var(--verde); font-weight: 700; }

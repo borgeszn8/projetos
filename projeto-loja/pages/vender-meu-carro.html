@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vender meu carro | MARCA</title>
+  <meta name="description" content="Vender meu carro">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="../css/veiculo.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="publico" data-pagina="vender">
+  <header id="cabecalho"></header>
+  <main id="conteudo">
+    <section class="pagina-topo">
+      <div class="container">
+        <ol class="trilha"><li><a href="../index.html">Início</a></li><li aria-current="page">Vender meu carro</li></ol>
+        <h1>Avalie seu usado na troca</h1>
+        <p>Informe os dados do seu carro e receba uma estimativa na hora. A avaliação final é feita na vistoria em loja.</p>
+      </div>
+    </section>
+    <div class="container form-pagina">
+      <form class="form-card" id="form-venda" novalidate aria-labelledby="t-vd">
+        <h2 id="t-vd">Dados do seu carro</h2>
+        <div class="form-grade">
+          <div class="campo "><label for="vd-marca">Marca</label><input id="vd-marca" type="text" placeholder="Ex.: Fiat"></div>
+          <div class="campo "><label for="vd-modelo">Modelo e versão</label><input id="vd-modelo" type="text" placeholder="Ex.: Argo Drive 1.0"></div>
+          <div class="campo "><label for="vd-ano">Ano</label><select id="vd-ano"></select></div>
+          <div class="campo "><label for="vd-km">Quilometragem</label><input id="vd-km" type="number" min="0" step="1000" placeholder="Ex.: 48000"></div>
+          <div class="campo inteiro"><label for="vd-estado">Estado de conservação</label><select id="vd-estado"><option>Excelente</option><option selected>Bom</option><option>Regular</option><option>Precisa de reparos</option></select></div>
+        </div>
+        <div class="campo"><span class="rotulo">Fotos (simuladas — nenhum arquivo é enviado)</span>
+          <div class="fotos-sim" id="fotos-sim"><button type="button" data-rotulo="Frente" aria-pressed="false"><i data-lucide="camera" aria-hidden="true"></i><span>Frente</span></button><button type="button" data-rotulo="Traseira" aria-pressed="false"><i data-lucide="camera" aria-hidden="true"></i><span>Traseira</span></button><button type="button" data-rotulo="Interior" aria-pressed="false"><i data-lucide="camera" aria-hidden="true"></i><span>Interior</span></button><button type="button" data-rotulo="Painel" aria-pressed="false"><i data-lucide="camera" aria-hidden="true"></i><span>Painel</span></button></div></div>
+        <button class="btn btn-primario" type="submit"><i data-lucide="badge-dollar-sign" aria-hidden="true"></i> Ver valor estimado</button>
+      </form>
+      <aside class="resultado-card">
+        <h2>Como funciona</h2>
+        <ol class="lista-simples"><li>1. Você informa os dados e recebe uma estimativa.</li><li>2. Agenda a vistoria em uma das lojas.</li><li>3. Usa o valor como entrada no seu próximo carro.</li></ol>
+        <div id="vd-resultado" hidden aria-live="polite">
+          <h2>Estimativa</h2>
+          <p class="grande" id="vd-valor"></p>
+          <p id="vd-desc"></p>
+          <p class="aviso"><i data-lucide="alert-triangle" aria-hidden="true"></i> Valor fictício calculado no navegador. Não é tabela FIPE nem proposta de compra.</p>
+          <a class="btn btn-primario btn-bloco" href="financiamento.html">Usar na simulação</a>
+          <a class="btn btn-contorno-claro btn-bloco" href="test-drive.html">Agendar vistoria</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer id="rodape"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/paginas.js"></script>
+</body>
+</html>

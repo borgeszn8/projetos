@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unidades | MARCA</title>
+  <meta name="description" content="Unidades">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/vendedor.css">
+  <link rel="stylesheet" href="../css/administrador.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="painel" data-pagina="unidades" data-menu="unidades" data-perfil="administrador" data-titulo="Unidades / lojas">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="painel">
+    <aside id="sidebar"></aside>
+    <div class="painel-main">
+      <header id="topbar"></header>
+      <main id="conteudo" class="painel-conteudo">
+        <div class="barra-busca"><p class="ajuda">Endereços, telefones e horários reais AINDA EM DEFINIÇÃO.</p><button type="button" class="btn btn-primario" id="nova-loja"><i data-lucide="plus" aria-hidden="true"></i> Cadastrar loja</button></div>
+        <div id="lista-unidades"></div>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/administrador.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* =========================================================================
+   veiculo.css — Detalhes do veículo, financiamento, test drive, vender carro
+   ========================================================================= */
+.veiculo-topo { padding: 120px 0 40px; background: linear-gradient(180deg, var(--cinza-claro), #fff); }
+.veiculo-topo .trilha { color: var(--cinza-texto); }
+.veiculo-topo .trilha a:hover { color: var(--preto); }
+.veiculo-grade { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: start; }
+
+/* Galeria */
+.galeria-principal { position: relative; background: linear-gradient(180deg, #f6f6f7, #e4e4e8); border-radius: var(--raio-lg); aspect-ratio: 16 / 10; overflow: hidden; }
+.galeria-principal img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; transition: opacity .3s; }
+.galeria-principal .selos { position: absolute; top: 16px; left: 16px; }
+.gal-seta { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; box-shadow: var(--sombra); }
+.gal-seta.ant { left: 14px; } .gal-seta.prox { right: 14px; }
+.gal-ampliar { position: absolute; bottom: 14px; right: 14px; background: #fff; box-shadow: var(--sombra); }
+.gal-contador { position: absolute; bottom: 20px; left: 18px; background: rgba(0, 0, 0, .7); color: #fff; font-size: .78rem; padding: 4px 10px; border-radius: var(--pilula); }
+.miniaturas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+.miniaturas button { aspect-ratio: 16/10; border-radius: var(--raio-sm); overflow: hidden; background: var(--cinza-claro); border: 2px solid transparent; transition: border-color var(--transicao); }
+.miniaturas button[aria-current=true] { border-color: var(--vermelho); }
+.miniaturas img { width: 100%; height: 100%; object-fit: cover; }
+.lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, .94); z-index: 250; display: flex; align-items: center; justify-content: center; padding: 60px 70px; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox .btn-icone { position: absolute; color: #fff; background: rgba(255, 255, 255, .1); width: 52px; height: 52px; }
+.lightbox .btn-icone:hover { background: rgba(255, 255, 255, .22); }
+.lb-fechar { top: 16px; right: 16px; } .lb-ant { left: 14px; top: 50%; } .lb-prox { right: 14px; top: 50%; }
+.lb-legenda { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #ccc; font-size: .9rem; }
+
+/* Painel de compra (lateral) */
+.compra { position: sticky; top: 100px; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio-lg); padding: 28px; box-shadow: var(--sombra-sm); }
+.compra .cv-marca { margin-bottom: 6px; }
+.compra h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 4px; }
+.compra .versao { color: var(--cinza-texto); margin-bottom: 18px; }
+.compra .preco { font-family: var(--fonte-titulo); font-size: 2rem; line-height: 1.1; }
+.compra .preco-ant { color: var(--cinza-texto); font-size: .9rem; }
+.compra .parcela { color: var(--cinza-texto); font-size: .9rem; margin: 4px 0 20px; }
+.seletor-cores { margin: 18px 0; }
+.seletor-cores .lista { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.seletor-cores button { width: 40px; height: 40px; border-radius: 50%; background: var(--cor); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--borda); }
+.seletor-cores button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--vermelho); }
+.compra-acoes { display: grid; gap: 10px; }
+.compra-acoes .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-whats { background: #128c4a; color: #fff; }
+.btn-whats:hover { background: #0d6b38; }
+.loja-veiculo { display: flex; gap: 12px; align-items: center; padding: 14px; background: var(--cinza-claro); border-radius: var(--raio); margin-top: 18px; font-size: .9rem; }
+.loja-veiculo svg { color: var(--vermelho); flex-shrink: 0; }
+.resumo-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0; }
+.resumo-specs div { background: var(--cinza-claro); border-radius: var(--raio); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.resumo-specs svg { width: 22px; height: 22px; color: var(--vermelho); }
+.resumo-specs small { color: var(--cinza-texto); font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+.resumo-specs b { font-size: .95rem; }
+
+/* Ficha técnica e abas */
+.ficha { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 30px; }
+.ficha div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--borda); font-size: .93rem; }
+.ficha dt { color: var(--cinza-texto); }
+.ficha dd { margin: 0; font-weight: 600; text-align: right; }
+.painel-abas { margin-top: 18px; }
+.lista-check { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; }
+.lista-check li { display: flex; gap: 10px; align-items: flex-start; font-size: .93rem; }
+.lista-check svg { width: 18px; height: 18px; color: var(--verde); flex-shrink: 0; margin-top: 2px; }
+.bloco-detalhe { margin-top: 50px; }
+.bloco-detalhe > h2 { font-size: 1.6rem; }
+.laudo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+/* Páginas de formulário públicas */
+.form-pagina { display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; padding: 50px 0 90px; }
+.form-card { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio-lg); padding: clamp(22px, 4vw, 40px); }
+.form-card h2 { font-size: 1.35rem; }
+.resultado-card { background: var(--preto); color: #fff; border-radius: var(--raio-lg); padding: clamp(22px, 4vw, 36px); position: sticky; top: 100px; }
+.resultado-card h2 { font-size: 1.1rem; color: #bbb; font-family: var(--fonte-texto); font-weight: 600; }
+.resultado-card .grande { font-family: var(--fonte-titulo); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 4px 0 20px; }
+.resultado-card dl div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--grafite-2); font-size: .92rem; }
+.resultado-card dt { color: #aaa; }
+.resultado-card dd { margin: 0; font-weight: 700; }
+.resultado-card .aviso { background: var(--grafite); color: #ddd; }
+.resultado-card .btn { margin-top: 12px; }
+.horarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.horarios label { position: relative; }
+.horarios input { position: absolute; opacity: 0; }
+.horarios span { display: grid; place-items: center; min-height: 44px; border: 1.5px solid var(--borda); border-radius: var(--raio-sm); font-weight: 600; font-size: .9rem; cursor: pointer; }
+.horarios input:checked + span { background: var(--preto); color: #fff; border-color: var(--preto); }
+.horarios input:disabled + span { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+.horarios input:focus-visible + span { outline: 3px solid var(--vermelho); }
+.passos { display: flex; gap: 8px; margin-bottom: 24px; }
+.passos li { flex: 1; height: 4px; border-radius: 2px; background: var(--borda); }
+.passos li.feito { background: var(--vermelho); }
+.fotos-sim { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fotos-sim button { aspect-ratio: 1; border: 2px dashed var(--borda); border-radius: var(--raio-sm); display: grid; place-items: center; color: var(--cinza); font-size: .75rem; gap: 4px; padding: 6px; }
+.fotos-sim button.ok { border-style: solid; border-color: var(--verde); color: var(--verde); background: #eef8f2; }
+.fotos-sim svg { width: 22px; height: 22px; }
+.contato-info { display: grid; gap: 14px; }
+.contato-info a, .contato-info div { display: flex; gap: 14px; align-items: center; padding: 18px; border: 1px solid var(--borda); border-radius: var(--raio); background: #fff; }
+.contato-info svg { color: var(--vermelho); width: 24px; height: 24px; flex-shrink: 0; }
+.td-preview { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.td-preview img { width: 120px; flex-shrink: 0; background: var(--grafite); border-radius: var(--raio-sm); padding: 6px; }
+.td-preview p { margin: 0; color: #ddd; }

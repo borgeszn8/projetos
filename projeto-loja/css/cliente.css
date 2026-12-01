@@ -1,0 +1,20 @@
+/* =========================================================================
+   cliente.css — Área do cliente
+   ========================================================================= */
+.mt { margin-top: 28px; }
+.fav-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.fav-topo .acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.fav-item { display: flex; flex-direction: column; gap: 8px; }
+.fav-item .card-veiculo { flex: 1; }
+.fav-acoes { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.aviso-preco { display: flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; padding: 8px 12px; border-radius: var(--raio-sm); background: #fde5e8; color: #a3001a; margin: 0; }
+.aviso-preco.baixou { background: #e3f4ea; color: #146c3a; }
+.aviso-preco svg { width: 16px; height: 16px; }
+.pedido { margin-bottom: 20px; }
+.pedido .progresso { margin: 4px 0 24px; }
+.pre-dados { background: var(--preto); color: #e5e5e5; padding: 16px; border-radius: var(--raio); font-size: .78rem; overflow: auto; max-height: 50vh; }
+.perfil-grade { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; }
+.perfil-grade fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.perfil-grade legend { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+.lgpd-card .btn { width: 100%; margin-top: 8px; }
+.lgpd-card p { font-size: .88rem; color: var(--cinza-texto); }

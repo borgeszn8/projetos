@@ -1,0 +1,4 @@
+Fotos oficiais dos veiculos - AINDA EM DEFINICAO.
+Coloque as fotos aqui (ex.: vc1-1.webp) e informe os caminhos no array "fotos" de cada veiculo
+(js/dados.js ou pelo cadastro do painel administrativo). Ex.: fotos: ["assets/img/veiculos/vc1-1.webp"].
+Cards: carro recortado em fundo neutro, proporcao 16:10.

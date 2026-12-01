@@ -1,0 +1,137 @@
+/* =========================================================================
+   responsividade.css — Ajustes para notebooks, tablets e smartphones
+   Carregado por último em todas as páginas.
+   ========================================================================= */
+
+/* ---------- Notebooks / telas médias ---------- */
+@media (max-width: 1200px) {
+  .cab-busca input { width: 120px; }
+  .cab-nav a { padding: 0 9px; font-size: .88rem; }
+  .busca-form { grid-template-columns: repeat(3, 1fr); }
+  .busca-form .btn { grid-column: span 3; }
+  .trilho { grid-template-columns: repeat(2, 1fr); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .atalhos { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 1024px) {
+  .cab-nav, .cab-busca { display: none; }
+  .cab-hamburguer { display: inline-grid; }
+  .cab-pilula { justify-content: space-between; }
+  .grade-categorias { grid-template-columns: repeat(2, 1fr); }
+  .grade-4, .beneficios { grid-template-columns: repeat(2, 1fr); }
+  .grade-3 { grid-template-columns: repeat(2, 1fr); }
+  .promo { grid-template-columns: 1fr; }
+  .promo img { width: 100%; }
+  .slide-dir { display: none; }
+  .slide-carro { width: 76vw; right: -4vw; bottom: 17%; opacity: .95; }
+  .slide-esq h2 { font-size: clamp(2rem, 7vw, 3.4rem); }
+
+  .catalogo-layout { grid-template-columns: 1fr; }
+  .filtros { position: fixed; top: 0; left: 0; bottom: 0; width: min(360px, 90vw); max-height: none; z-index: 140; border-radius: 0; transform: translateX(-100%); transition: transform .3s ease; visibility: hidden; }
+  .filtros.aberto { transform: none; visibility: visible; }
+  #fechar-filtros { display: inline-grid; }
+  #aplicar-filtros { display: flex; position: sticky; bottom: 0; margin-top: 12px; width: 100%; }
+  .filtros-fundo { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 135; opacity: 0; visibility: hidden; transition: opacity .3s; }
+  .filtros-fundo.aberto { opacity: 1; visibility: visible; }
+  #abrir-filtros { display: inline-flex; }
+
+  .veiculo-grade, .form-pagina, .cat-topo, .sim-rapido, .newsletter, .rod-topo, .neg-grade, .perfil-grade, .jornada-grade, .seg-grade { grid-template-columns: 1fr; }
+  .compra, .resultado-card, .neg-resumo { position: static; }
+  .cat-topo img { max-width: 520px; }
+  .rod-colunas { grid-template-columns: repeat(2, 1fr); }
+
+  /* Painéis internos: menu lateral vira gaveta */
+  .painel { grid-template-columns: 1fr; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; transform: translateX(-100%); transition: transform .3s ease; visibility: hidden; }
+  .sidebar.aberto { transform: none; visibility: visible; }
+  .tb-menu { display: inline-grid; }
+  .painel-grade, .painel-grade-2, .graficos { grid-template-columns: 1fr; }
+  .auth { grid-template-columns: 1fr; }
+  .auth-lado { min-height: auto; padding-bottom: 20px; }
+  .auth-lado h1 { margin-top: 20px; font-size: 1.8rem; }
+  .auth-carro { width: 80%; margin: 0 auto; }
+}
+
+/* ---------- Smartphones ---------- */
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .cabecalho { padding: 10px 12px; }
+  .cab-pilula { padding: 6px 6px 6px 18px; gap: 8px; }
+  .cab-fav { display: none; }
+  .hero { min-height: 640px; height: 92vh; }
+  .slide-conteudo { padding-top: 110px; }
+  .slide-carro { bottom: 30%; }
+  .slide-btns .btn { flex: 1 1 100%; }
+  .hero-controles { bottom: 110px; }
+  .busca-hero-wrap { margin-top: -80px; }
+  .busca-form { grid-template-columns: 1fr; border-radius: 0 0 var(--raio-lg) var(--raio-lg); }
+  .busca-form .btn { grid-column: auto; }
+  .busca-hero .abas { flex-wrap: nowrap; }
+  .busca-hero .aba { flex: 1; justify-content: center; padding: 0 8px; }
+
+  .grade-categorias { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card-categoria { height: 230px; padding: 16px; }
+  .card-categoria h3 { font-size: 1.05rem; }
+  .card-categoria p { display: none; }
+  .card-categoria img { bottom: 50px; }
+  .card-categoria .btn-seta { width: 44px; height: 44px; right: 12px; bottom: 12px; }
+  .cc-qtd { left: 16px; bottom: 22px; font-size: .78rem; }
+
+  /* Lançamentos viram carrossel horizontal deslizável */
+  .trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; margin: 0 calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: none; }
+  .trilho::-webkit-scrollbar { display: none; }
+  .trilho > * { flex: 0 0 84%; scroll-snap-align: center; }
+  .trilho-setas { display: flex; }
+
+  .grade-2, .grade-3, .grade-4, .beneficios, .form-grade, .form-grade-3, .lista-check, .ficha, .laudo, .acessorios, .kpis, .atalhos { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { padding: 14px; }
+  .kpi strong { font-size: 1.25rem; }
+  .resumo-specs { grid-template-columns: 1fr 1fr; }
+  .miniaturas { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .rod-colunas { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rod-base { flex-direction: column; }
+  .banner-cookies { flex-direction: column; align-items: stretch; padding: 16px; }
+  .bc-acoes { justify-content: stretch; }
+  .bc-acoes .btn { flex: 1 1 100%; }
+  .barra-comparar { border-radius: var(--raio-lg); flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; bottom: 10px; }
+  .bcmp-acoes .btn { flex: 1; }
+  .card-lista { flex-direction: column; }
+  .card-lista .cv-midia { width: 100%; min-height: 0; aspect-ratio: 16/10; }
+  .modal-acoes .btn { flex: 1 1 100%; }
+  .demo-btns { grid-template-columns: 1fr; }
+  .demo-btns .btn { min-height: 52px; flex-direction: row; gap: 8px; }
+  .pagamentos { grid-template-columns: 1fr; }
+  .tb-nome { display: none; }
+  .boas-vindas .bv-acoes { margin-left: 0; width: 100%; }
+  .jornada-diagrama { height: 420px; }
+  .jd-no { width: 90px; }
+  .jd-ic { width: 46px; height: 46px; }
+  .jd-ic svg { width: 20px; height: 20px; }
+  .jd-no strong { font-size: .68rem; }
+  .jd-centro { padding: 10px; }
+  .fotos-sim { grid-template-columns: repeat(2, 1fr); }
+  .campo-inline { flex-direction: column; }
+  .newsletter .campo-inline, .rod-news .campo-inline { flex-direction: row; }
+
+  /* Tabelas adaptáveis: viram cards */
+  .tabela-wrap { border: 0; background: transparent; overflow: visible; }
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+  .tabela tr { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); margin-bottom: 10px; padding: 6px 14px; }
+  .tabela td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--borda); text-align: right; }
+  .tabela td:last-child { border-bottom: 0; }
+  .tabela td::before { content: attr(data-label); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--cinza-texto); font-weight: 700; text-align: left; flex-shrink: 0; }
+  .tabela td[data-label=""]::before { display: none; }
+  .tabela td .mini-veiculo { text-align: left; }
+}
+
+@media (max-width: 400px) {
+  .grade-categorias { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr; }
+  .logo { font-size: 1.15rem; }
+}
+@media (max-width: 760px) { .slide-carro { bottom: 19%; width: 110vw; right: -12vw; } }
+.card-categoria h3 { font-size: clamp(1.1rem, 1.6vw, 1.4rem); }

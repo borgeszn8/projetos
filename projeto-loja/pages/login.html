@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | MARCA</title>
+  <meta name="description" content="Entrar">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="auth" data-pagina="login">
+  <main class="auth" id="conteudo">
+    <section class="auth-lado" aria-label="Apresentação da marca">
+      <div>
+        <a href="../index.html" data-logo="claro" aria-label="Voltar ao site"></a>
+        <h1 data-slogan>Seu próximo carro começa aqui.</h1>
+        <p>Acompanhe favoritos, propostas, test drives e pedidos em um só lugar — no site ou em qualquer loja.</p>
+      </div>
+      <img class="auth-carro" id="auth-carro" alt="Carro esportivo vermelho">
+      <small>Logo, nome e slogan AINDA EM DEFINIÇÃO.</small>
+    </section>
+    <section class="auth-form">
+      <div class="auth-card">
+        <a class="auth-voltar" href="../index.html"><i data-lucide="arrow-left" aria-hidden="true"></i> Voltar ao site</a>
+        <h2>Entrar</h2>
+        <p>Acesse sua conta para continuar.</p>
+        <form id="form-login" novalidate>
+          <fieldset class="perfil-seg"><legend>Perfil de acesso</legend>
+            <div class="seg seg-2"><label><input type="radio" name="perfil" value="cliente" id="perfil-cliente" checked><span>Cliente</span></label><label><input type="radio" name="perfil" value="vendedor" id="perfil-vendedor"><span>Vendedor / equipe</span></label></div>
+          </fieldset>
+          <div class="campo "><label for="login-id">CPF ou e-mail</label><input id="login-id" type="text" autocomplete="username" placeholder="000.000.000-00 ou seu@email.com"></div>
+          <div class="campo"><label for="login-senha">Senha</label><div class="senha-wrap"><input id="login-senha" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"><button type="button" class="btn-icone" id="mostrar-senha" aria-label="Mostrar senha" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button></div></div>
+          <div class="auth-linha"><button type="button" class="link" id="esqueci">Esqueci minha senha</button><a class="link" href="cadastro.html">Criar conta (clientes)</a></div>
+          <button class="btn btn-primario btn-bloco" type="submit">Entrar</button>
+        </form>
+        <div class="auth-sep">Demonstração</div>
+        <div class="demo-btns">
+          <button type="button" class="btn btn-contorno" data-entrar-como="cliente">Entrar como Cliente<small>Maria Oliveira</small></button>
+          <button type="button" class="btn btn-contorno" data-entrar-como="vendedor">Entrar como Vendedor<small>João Mendes</small></button>
+          <button type="button" class="btn btn-escuro" data-entrar-como="administrador">Entrar como Admin<small>Gestor</small></button>
+        </div>
+        <p class="demo-info">Acessos fictícios: cliente <code>maria.oliveira@exemplo.com</code>, vendedor <code>joao@marca.demo</code>, admin <code>admin@marca.demo</code> — senha <code>demo123</code>.</p>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
